@@ -10,6 +10,6 @@ def create_summary(text: dict) -> str:
     """Create a summary. Supports following algorithms: lex_rank"""
     return lex_rank_summary(text)
 
-def cluster_docs(docs list[dict]):
+def cluster_docs(docs):
     """Implements HBDSCAN clustering"""
     pass

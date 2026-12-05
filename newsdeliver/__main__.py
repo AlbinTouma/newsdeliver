@@ -15,7 +15,6 @@ args = parser.parse_args()
 if args.article_url:
     asyncio.run(get_article(args.article_url))
 
-
 if args.feed_urls:
     asyncio.run(main(args.feed_urls))
 

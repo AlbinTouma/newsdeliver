@@ -6,6 +6,7 @@ import httpx
 from collections.abc import Generator
 from googlenewsdecoder import gnews_decoder_async
 import asyncio
+import sys
 
 
 async def get_feed(client, url):
@@ -14,7 +15,7 @@ async def get_feed(client, url):
         response = await client.get(url)
         return response.content
     except Exception as e:
-        print(e)
+        raise Exception(f'Error fetching feed: {e}')
 
 
 def parse_rss_feed(response) -> list[str]:
@@ -56,13 +57,17 @@ async def decode_rss_links(url: list[str] | str) -> str | list[str]:
             str - The decoded url or the original url if decoding fails
         """
         decoded: list[dict] = await gnews_decoder_async(url)
-        print(decoded) # Returns dict, or list dict when url is a list
+
         if isinstance(decoded, dict):
             if decoded.get('decoded_url'):
                 return decoded.get('decoded_url')
         
         if isinstance(decoded, list):
-            return [d.get('decoded_url') for d in decoded if d.get('success') == True]
+            decoded_list = [d.get('decoded_url') for d in decoded if d.get('success') == True]
+            if len(decoded_list) <= 0:
+                raise Exception("No Google news were decoded")
+
+            return decoded_list
             
 
 async def rss_worker_async(client, url: str) -> list[str]:
@@ -85,7 +90,7 @@ async def rss_worker_async(client, url: str) -> list[str]:
         return rss_feed
     
     except Exception as e:
-        print(f'Error at {url}: {e}')
+        print(f'Error at {url}: {e}', file=sys.stderr, flush=True)
 
 
 

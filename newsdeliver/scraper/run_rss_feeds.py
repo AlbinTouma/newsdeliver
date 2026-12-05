@@ -8,7 +8,7 @@ import httpx
 from playwright.async_api import async_playwright
 from newsdeliver.scraper.clients import async_httpx_client, async_playwright_browser
 import json
-
+import sys
 
 @dataclass 
 class Counter:
@@ -20,7 +20,8 @@ class Counter:
 
 async def feed_producer(client, feed, queue):
     feed_urls: list[str] = await rss_worker_async(client, feed)
-    if len(feed_urls) <0:
+
+    if feed_urls is None or len(feed_urls) <0:
         return
 
     for url in feed_urls:
@@ -41,7 +42,7 @@ async def article_consumer(client, browser, queue, counter):
             
             
         except Exception as e:
-            print(e)
+            print(f"Error {e}", file=sys.stderr, flush=True)
         finally:
             queue.task_done()
 
