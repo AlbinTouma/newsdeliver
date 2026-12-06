@@ -6,9 +6,7 @@ from .extractive_summary import lex_rank_summary
     # 1)  First create summaries and save to file. Then, vectorize -> UMAP -> HBDSCAN -> Extractive summary on cluster/or LLM  -> report
     # 2)  Create summaries -> Buffer (limit 500 articles or set buffer to build up 60 min) -> vectorize -> UMAP -> HBDSCAN -. cluster/LLM  -> report
 
-def create_summary(text: dict) -> str:
-    """Create a summary. Supports following algorithms: lex_rank"""
-    return lex_rank_summary(text)
+
 
 def cluster_docs(docs):
     """Implements HBDSCAN clustering"""

@@ -2,7 +2,7 @@ import argparse
 import asyncio
 import sys
 from newsdeliver.scraper import main, get_article
-from newsdeliver.narrative import create_summary 
+from newsdeliver.narrative import lex_rank_summary 
 import json
 
 parser = argparse.ArgumentParser(prog="Newsdeliver", description="Newsdeliver is a news curator tool for building a corpus of news.")
@@ -25,9 +25,9 @@ if args.summarise is not None:
     for line in args.summarise:
         doc = json.loads(line)
 
-        doc['summary'] = create_summary(doc.get('text', str))
+        doc['summary'] = lex_rank_summary(doc.get('text', str))
         print(doc.get('summary', str))
-
+        x.append(doc)
 
 
 sys.exit()
