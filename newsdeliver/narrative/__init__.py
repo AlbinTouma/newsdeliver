@@ -8,6 +8,4 @@ from .extractive_summary import lex_rank_summary
 
 
 
-def cluster_docs(docs):
-    """Implements HBDSCAN clustering"""
-    pass
+

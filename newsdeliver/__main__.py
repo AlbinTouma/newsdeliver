@@ -27,7 +27,6 @@ if args.summarise is not None:
 
         doc['summary'] = lex_rank_summary(doc.get('text', str))
         print(doc.get('summary', str))
-        x.append(doc)
 
 
 sys.exit()
