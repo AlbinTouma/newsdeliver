@@ -10,12 +10,10 @@ import sys
 
 
 async def get_feed(client, url):
-    """Make a httpx call to rss feed and return response.content"""
-    try:
-        response = await client.get(url)
-        return response.content
-    except Exception as e:
-        raise Exception(f'Error fetching feed: {e}')
+    """Make a httpx call to rss feed and return response. Raise for status and malformed url"""
+    response = await client.get(url)
+    response.raise_for_status()
+    return response
 
 
 def parse_rss_feed(response) -> list[str]:
@@ -70,6 +68,9 @@ async def decode_rss_links(url: list[str] | str) -> str | list[str]:
             return decoded_list
             
 
+class RssError(Exception):
+    pass
+
 async def rss_worker_async(client, url: str) -> list[str]:
     """Worker fetches and parses an rss feed, and returns article urls.
     params:
@@ -78,20 +79,14 @@ async def rss_worker_async(client, url: str) -> list[str]:
         list[str] - A list of links for each article in the RSS feed
     """
     try:
-        response = await client.get(url)
+        response = await get_feed(client, url)
         rss_feed: list[str] = await asyncio.to_thread(parse_rss_feed, response)
         
         if url.startswith("https://news.google.com/rss"):
             decoded_urls = await decode_rss_links(rss_feed)
             return decoded_urls
-        
-
 
         return rss_feed
     
     except Exception as e:
-        print(f'Error at {url}: {e}', file=sys.stderr, flush=True)
-
-
-
-
+        raise RssError(f"Could not process rss feed for {url}: {e}") 
