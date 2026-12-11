@@ -27,8 +27,7 @@ async def ingest_feeds(feed_urls: list[str], num_workers=4):
                 w.cancel()
 
         except Exception as e:
-            err_console.print("Error in main",  e)
-            return
+            raise Exception(e)
 
         finally:
             if context:

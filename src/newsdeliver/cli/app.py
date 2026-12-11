@@ -20,7 +20,7 @@ def ingest(url: list[str]):
     try:
         asyncio.run(ingest_feeds(url))
     except Exception as e:
-        err_console.print(f"Unexpected error {e}")
+        err_console.print(f"{e}")
 
         
 @app.command()

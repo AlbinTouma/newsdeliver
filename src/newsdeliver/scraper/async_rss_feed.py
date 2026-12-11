@@ -89,4 +89,4 @@ async def rss_worker_async(client, url: str) -> list[str]:
         return rss_feed
     
     except Exception as e:
-        raise RssError(f"Could not process rss feed for {url}") from e
+        raise RssError(f"Could not process rss feed for {url}: {e}") 

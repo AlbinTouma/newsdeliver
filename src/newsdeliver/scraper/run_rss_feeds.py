@@ -28,8 +28,7 @@ async def feed_producer(client, feed, queue):
     try:
         feed_urls: list[str] = await rss_worker_async(client, feed)
     except Exception as e:
-        err_console.print(f":warning: [bold red]Failed to fetch rss feed: {e}")
-        return
+        raise Exception(f":warning: [bold red]Failed to fetch rss feed: {e}")
 
     for url in feed_urls:
         await queue.put(url)

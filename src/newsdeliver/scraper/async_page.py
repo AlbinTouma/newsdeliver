@@ -18,7 +18,7 @@ async def fetch_with_browser(url, context) -> str | None:
         await page.goto(url, wait_until="domcontentloaded")
         return await page.content()
     except Exception as e:
-        raise Exception("Failed to fetch with browser", e)
+        raise Exception(f"Failed to fetch with browser: {e}")
     finally:
         if page is not None:
             page.close()
