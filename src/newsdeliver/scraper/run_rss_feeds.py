@@ -9,6 +9,12 @@ from playwright.async_api import async_playwright
 from newsdeliver.scraper.clients import async_httpx_client, async_playwright_browser
 import json
 import sys
+import typer
+from rich import print
+from rich.console import Console
+from newsdeliver.config import err_console
+console = Console()
+
 
 @dataclass 
 class Counter:
@@ -19,9 +25,10 @@ class Counter:
 
 
 async def feed_producer(client, feed, queue):
-    feed_urls: list[str] = await rss_worker_async(client, feed)
-
-    if feed_urls is None or len(feed_urls) <0:
+    try:
+        feed_urls: list[str] = await rss_worker_async(client, feed)
+    except Exception as e:
+        err_console.print(f":warning: [bold red]Failed to fetch rss feed: {e}")
         return
 
     for url in feed_urls:
@@ -36,50 +43,13 @@ async def article_consumer(client, browser, queue, counter):
                 raise Exception(result)
 
             result_json = json.dumps(result, ensure_ascii=False)
-            print(result_json, flush=True)
+            console.print_json(result_json)
             
             counter.increment()
-            
-            
+
         except Exception as e:
-            print(f"Error {e}", file=sys.stderr, flush=True)
+            err_console.print(f"Error {e}", file=sys.stderr, flush=True)
         finally:
             queue.task_done()
 
 
-async def main(feed_urls, num_workers=4):
-    queue = asyncio.Queue()
-    counter = Counter(0)
-
-    async with (async_httpx_client() as client, async_playwright_browser() as browser): 
-        context = None
-        if browser:
-            context = await browser.new_context()
-        try:
-            workers = [
-                asyncio.create_task(article_consumer(client, context, queue, counter))
-                for _ in range(num_workers)
-                ]
-
-            await asyncio.gather(*(feed_producer(client, feed, queue) for feed in feed_urls))
-            await queue.join()
-            for w in workers:
-                w.cancel()
-
-        finally:
-            await context.close()
-
-
-async def get_article(url: list[str], num_workers=4):
-    async with (async_httpx_client() as client, async_playwright_browser() as browser): 
-        context = None
-        if browser:
-            context = await browser.new_context()
-        try:
-            for u in url:
-                result = await scrape_article_async(client, context, u)
-                print(result)
-        except Exception as e:
-            raise Exception(e)
-        finally:
-            await browser.close()
