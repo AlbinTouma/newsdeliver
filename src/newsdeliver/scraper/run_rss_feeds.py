@@ -10,9 +10,9 @@ from newsdeliver.scraper.clients import async_httpx_client, async_playwright_bro
 import json
 import sys
 import typer
-from rich import print
 from rich.console import Console
 from newsdeliver.config import err_console
+
 console = Console()
 
 
@@ -42,7 +42,7 @@ async def article_consumer(client, browser, queue, counter):
                 raise Exception(result)
 
             result_json = json.dumps(result, ensure_ascii=False)
-            console.print_json(result_json)
+            print(result_json)
             
             counter.increment()
 

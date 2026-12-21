@@ -1,5 +1,6 @@
 from .extractive_summary import lex_rank_summary 
-from .bert_clustering import cluster_with_BERTopic 
+from .topic_model import TopicModel
+from .train_topic_model import train_topic_model
 
 # This module extracts narratives from output data.
 # There are two options, newsdeliver implements opt 1 because rss feeds aren't time sensitive:

@@ -5,6 +5,10 @@ from newsdeliver.scraper import ingest_feeds
 from rich import print
 import asyncio
 from newsdeliver.config import err_console
+from newsdeliver.narrative import train_topic_model 
+import json
+from typing import Annotated, Optional
+import sys
 
 app = typer.Typer()
 
@@ -24,7 +28,16 @@ def ingest(url: list[str]):
 
         
 @app.command()
-def process(file: str):
-    pass
+def process(file: Annotated[Optional[str], typer.Argument()] = None):
+    data = []
+    if file is None:
+        if not sys.stdin.isatty():
+            raw = sys.stdin.read().strip()
+            lines = raw.splitlines()
+            for line in lines:
+                dict_obj = json.loads(line)
+                data.append(dict_obj) 
+
+    train_topic_model(data)
 
 
