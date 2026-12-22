@@ -16,15 +16,12 @@ HuggingFace:
     transformers import Pipeline.
     embedding_model = pipeline("feature-extraction", model="distillbert-base-cased")
 
-
 Gensim with FastText (works with shorter documents since word embeddings pooled):
     import gensim.downloader as api
     ft = api.load("fasttext-wiki-news-subwords-300")
 
-There's a tonne more including API calls to OpenAI. Might support this feature in future.
-
+You can also call OpenAI API to embed text. Possible future feature.
 Source:    https://maartengr.github.io/BERTopic/getting_started/embeddings/embeddings.html
-
 """
 
 def sentence_transformer(model: str):
@@ -60,16 +57,12 @@ EMBEDDING_MODELS = {
         }
 
 
-
-class EmbedText:
-
-    def choose_sentence_model(backend: str, model: str = None):
-        """Pick an embedding model. Pick a model and choose between backends: SentenceTransformer, Model2Vec, HuggingFace, Gensim, and FastEmbed models."""
-        
-        try:
-            case model:
-                embedding_model = EMBEDDING_MODELS.get(backend)(model)
-            else:
-                embedding_model = EMBEDDING_MODELS.get(backend)()
-        except Exception as e:
-            print(e)
+def choose_sentence_model(backend: str = "SentenceTransformer", model: str = None):
+    """Pick an embedding model. Pick a model and choose between backends: SentenceTransformer, Model2Vec, HuggingFace, Gensim, and FastEmbed models."""
+    try:
+        case model:
+            embedding_model = EMBEDDING_MODELS.get(backend)(model)
+        else:
+            embedding_model = EMBEDDING_MODELS.get(backend)()
+    except Exception as e:
+        print(e)

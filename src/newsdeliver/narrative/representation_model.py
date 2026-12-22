@@ -1,5 +1,4 @@
 """
-
 c-TF-IDF representations give us a set of words that describe a collection of documents.
 They are keywords that can be used to fine-tune the topic representation alongside a set of representative documents which make LLMs feasible in production.
 
@@ -190,6 +189,3 @@ def chain_models(**args, **kwargs):
     Output: list containing representation models.
     """
     pass
-
-
-
