@@ -34,8 +34,6 @@ BERTopic.representation accepts following models:
 
 https://maartengr.github.io/BERTopic/getting_started/representation/representation.html#keybertinspired
 https://maartengr.github.io/BERTopic/getting_started/representation/representation.html
-
-
 """
 
 def keybert_inspired() -> KeyBERTInspired:
@@ -46,6 +44,7 @@ def keybert_inspired() -> KeyBERTInspired:
     Instead, KeyBERT creates a set of representative documents per topic and use
     those as our updated topic embedding. The similarity between c-TF-IDF
     keywords and topic embedding is calculated using same embedding model that
+
     embedded documents.
 
     [1] Topic n -> Extract candidate keywords per topic based on c-TF-IDF scores

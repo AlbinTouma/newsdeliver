@@ -1,7 +1,6 @@
 
 def hdbscan(min_cluster_size: int, metric: str, cluster_selection_model: str,
             prediction_data: bool):
-
     from hdbscan import HDBSCAN
     return HDBSCAN(
             min_cluster_size,
